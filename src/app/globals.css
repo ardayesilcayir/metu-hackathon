@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+/*
+  SEVİYE tasarım dili
+  ---------------------------------------------------------------
+  İmza: beş basamaklı merdiven. Seviye arttıkça çubuk yükselir ve
+  renk grafitten çama koyulaşır ("yapay zekâ ne kadar derinde").
+  Zemin: serin tebeşir kâğıdı (krem değil). Mürekkep: koyu yeşil-siyah.
+  Vurgu: çam yeşili — öğretmenin pedagojik tercihi.
+  Yazı: Bricolage Grotesque (başlık, kod, sayı) + Atkinson Hyperlegible Next (gövde).
+*/
+:root {
+  --paper: #f2f4f1;
+  --paper-2: #e8ebe7;
+  --surface: #ffffff;
+  --ink: #16201e;
+  --ink-2: #46524e;
+  --ink-3: #6f7b77;
+  --line: #d9dfdb;
+  --line-2: #bfc8c3;
+  --accent: #0b5560;
+  --accent-hover: #084650;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcebec;
+  --ai: #e9f3f2;
+  --ai-ink: #163f46;
+  --warn: #8a5a1b;
+  --warn-soft: #f7efe0;
+  --ok: #2f6b3a;
+  --ok-soft: #e6f2e7;
+  --focus: #0b5560;
+  --radius: 12px;
+  --radius-sm: 7px;
+
+  /* Beş seviyenin rengi: grafit → çam */
+  --lv1: #7b8683;
+  --lv2: #5f9a92;
+  --lv3: #3a888b;
+  --lv4: #1f6c78;
+  --lv5: #0b4a56;
+  --lv1-soft: #e9ecea;
+  --lv2-soft: #e1f0ed;
+  --lv3-soft: #dcedee;
+  --lv4-soft: #d6e7ea;
+  --lv5-soft: #d0e0e4;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ai: var(--ai);
+  --color-ai-ink: var(--ai-ink);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-body), system-ui, sans-serif;
+  --radius-md: var(--radius);
+  --radius-sm: var(--radius-sm);
+}
+
+html {
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+  min-height: 100dvh;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  font-weight: 600;
+}
+h1 { font-weight: 700; }
+h3 { font-size: 0.875rem; font-weight: 600; letter-spacing: 0; color: var(--ink-3); line-height: 1.4; }
+
+::selection { background: var(--accent-soft); }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+textarea, input, button, select { font: inherit; color: inherit; }
+
+a { text-underline-offset: 0.15em; }
+
+/* ---------------------------------------------------------------
+   Ortak bileşen sınıfları
+   --------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, opacity 120ms ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:not(:disabled):hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-2); }
+.btn-secondary:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
+.btn-ghost { background: transparent; color: var(--ink-2); }
+.btn-ghost:not(:disabled):hover { background: var(--paper-2); color: var(--ink); }
+.btn-sm { min-height: 36px; padding: 0 0.85rem; font-size: 0.875rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+/* Düşük yüzey: kâğıt üzerinde kâğıt; gölge yok, çizgi yok. */
+.sheet {
+  background: var(--paper-2);
+  border-radius: var(--radius);
+}
+
+.field {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.field::placeholder { color: var(--ink-3); }
+.field:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.notice {
+  border-radius: var(--radius-sm);
+  border: 1px solid;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.875rem;
+}
+
+/* Sınıf kodu ve büyük sayılar: başlık fontu, geniş aralık */
+.code {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+}
+.num {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ---------------------------------------------------------------
+   Seviye merdiveni: beş çubuk, seçili seviyeye kadar dolu.
+   Her basamağın kendi rengi var (grafit → çam).
+   --------------------------------------------------------------- */
+.ladder {
+  --u: 3px;                     /* basamak birimi */
+  display: inline-flex;
+  gap: calc(var(--u) * 0.9);
+  align-items: flex-end;
+  height: calc(var(--u) * 5);
+  flex-shrink: 0;
+}
+.ladder i {
+  display: block;
+  width: calc(var(--u) * 1.5);
+  border-radius: 1.5px;
+  background: var(--line-2);
+}
+.ladder i:nth-child(1) { height: calc(var(--u) * 1.4); }
+.ladder i:nth-child(2) { height: calc(var(--u) * 2.3); }
+.ladder i:nth-child(3) { height: calc(var(--u) * 3.2); }
+.ladder i:nth-child(4) { height: calc(var(--u) * 4.1); }
+.ladder i:nth-child(5) { height: calc(var(--u) * 5); }
+.ladder i:nth-child(1).on { background: var(--lv1); }
+.ladder i:nth-child(2).on { background: var(--lv2); }
+.ladder i:nth-child(3).on { background: var(--lv3); }
+.ladder i:nth-child(4).on { background: var(--lv4); }
+.ladder i:nth-child(5).on { background: var(--lv5); }
+.ladder-md { --u: 4px; }
+.ladder-lg { --u: 6px; }
+.ladder-xl { --u: 9px; }
+
+/* Seviye rozeti rengi */
+.lv-1 { --lv: var(--lv1); --lv-soft: var(--lv1-soft); }
+.lv-2 { --lv: var(--lv2); --lv-soft: var(--lv2-soft); }
+.lv-3 { --lv: var(--lv3); --lv-soft: var(--lv3-soft); }
+.lv-4 { --lv: var(--lv4); --lv-soft: var(--lv4-soft); }
+.lv-5 { --lv: var(--lv5); --lv-soft: var(--lv5-soft); }
+.level-badge {
+  background: var(--lv-soft);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--lv) 28%, transparent);
+}
+
+/* ---------------------------------------------------------------
+   Seviye kadranı (öğretmen seçici): beş basamak yan yana.
+   --------------------------------------------------------------- */
+.dial {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.dial-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0.6rem 0.4rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.dial-step:hover { border-color: var(--line-2); }
+.dial-step:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dial-step.on { border-color: var(--lv); background: var(--lv-soft); }
+.dial-bar {
+  display: block;
+  width: 100%;
+  height: 56px;
+  position: relative;
+}
+.dial-bar::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: var(--h);
+  border-radius: 4px 4px 2px 2px;
+  background: var(--line);
+  transition: background-color 120ms ease;
+}
+.dial-step.on .dial-bar::after, .dial-step.below .dial-bar::after { background: var(--lv); }
+.dial-step.below { border-color: var(--line); }
+.dial-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1;
+  text-align: center;
+}
+.dial-short {
+  font-size: 0.75rem;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--ink-2);
+  min-height: 2.5em;
+}
+@media (max-width: 480px) {
+  .dial { gap: 4px; }
+  .dial-step { padding: 0.5rem 0.25rem 0.45rem; }
+  .dial-bar { height: 40px; }
+  .dial-short { font-size: 0.6875rem; }
+}
+
+/* ---------------------------------------------------------------
+   Ana sayfa kahramanı: büyük merdiven, tek açılış hareketi.
+   --------------------------------------------------------------- */
+.hero-ladder {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(6px, 1.6vw, 14px);
+  grid-auto-rows: 100%;
+  align-items: stretch;
+  height: clamp(180px, 28vw, 300px);
+}
+.hero-step {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.hero-step span {
+  display: block;
+  height: var(--h);
+  border-radius: 10px 10px 4px 4px;
+  background: var(--paper-2);
+  border: 1.5px solid var(--line);
+  transform-origin: bottom;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.hero-step.below span, .hero-step.on span { background: var(--lv); border-color: var(--lv); }
+.hero-step:hover span { border-color: var(--lv); }
+.hero-step.on span { box-shadow: inset 0 0 0 3px var(--surface); outline: 1.5px solid var(--lv); }
+.hero-step b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1rem, 2.2vw, 1.5rem);
+  line-height: 1;
+  padding: 0.6rem 0 0;
+  text-align: center;
+  color: var(--ink-3);
+}
+.hero-step.on b { color: var(--ink); }
+
+@keyframes rise {
+  from { transform: scaleY(0.12); }
+  to { transform: scaleY(1); }
+}
+.hero-ladder.animate .hero-step span {
+  animation: rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 90ms + 120ms);
+}
+
+/* Yatay kaydırılan tablo için yumuşak kenar */
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
